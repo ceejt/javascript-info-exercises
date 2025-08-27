@@ -51,3 +51,46 @@ alert(arr[1].name); // Mary
 alert(arr[2].name); // Pete
 
 // get average joe
+let john = { name: "John", age: 25 };
+let pete = { name: "Pete", age: 30 };
+let mary = { name: "Mary", age: 29 };
+
+let arr = [ john, pete, mary ];
+
+function getAverageAge(arr) {
+    let sum = 0; avg = 0;
+    for (let person of arr) {
+        sum += person.age;
+    }
+    return avg = sum / arr.length;
+}
+
+alert( getAverageAge(arr) ); // (25 + 30 + 29) / 3 = 28
+
+// create keyed object from array
+let users = [
+  {id: 'john', name: "John Smith", age: 20},
+  {id: 'ann', name: "Ann Smith", age: 24},
+  {id: 'pete', name: "Pete Peterson", age: 31},
+];
+
+function groupById(arr) { 
+    let result = {};
+    for (let user of arr) {
+        result[user.id] = user;
+    }
+    return result;
+}
+
+let usersById = groupById(users);
+console.log(usersById);
+
+/*
+// after the call we should have:
+
+usersById = {
+  john: {id: 'john', name: "John Smith", age: 20},
+  ann: {id: 'ann', name: "Ann Smith", age: 24},
+  pete: {id: 'pete', name: "Pete Peterson", age: 31},
+}
+*/
